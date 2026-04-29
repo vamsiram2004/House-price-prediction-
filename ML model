@@ -1,0 +1,42 @@
+# Import libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+import matplotlib.pyplot as plt
+
+# Load dataset
+data = pd.read_csv("house_data.csv")
+
+# Features (independent variables)
+X = data[['area', 'bedrooms', 'age']]
+
+# Target (dependent variable)
+y = data['price']
+
+# Split dataset into training and testing
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Create model
+model = LinearRegression()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Predict prices
+predictions = model.predict(X_test)
+
+# Print results
+print("Actual Prices:", list(y_test))
+print("Predicted Prices:", predictions)
+
+# Example prediction
+sample = [[1600, 3, 5]]  # area, bedrooms, age
+predicted_price = model.predict(sample)
+print("Predicted price for sample house:", predicted_price[0])
+
+# Plot (optional)
+plt.scatter(y_test, predictions)
+plt.xlabel("Actual Prices")
+plt.ylabel("Predicted Prices")
+plt.title("Actual vs Predicted Prices")
+plt.show()
